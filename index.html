@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <title>Чайный дворик Мариам — Меню</title>
+  <meta name="description" content="Мобильное онлайн-меню заведения «Чайный дворик Мариам» (с. Достук, 1-я линия, 74). Шашлыки, плов, салаты, супы, вторые блюда, выпечка, пицца и чай.">
+  <meta name="theme-color" content="#072920">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #072920;
+      --bg-surface: #0a3529;
+      --card-bg: #0d3b2e;
+      --card-hover: #124c3c;
+      --card-border: rgba(212, 175, 55, 0.25);
+      --card-border-glow: rgba(212, 175, 55, 0.5);
+      --gold: #d4af37;
+      --gold-light: #f7e7a9;
+      --gold-dark: #b38b22;
+      --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f6e696 50%, #b38822 100%);
+      --text-main: #ffffff;
+      --text-sub: #c9ded7;
+      --text-muted: #85aba0;
+      --badge-bg: rgba(212, 175, 55, 0.15);
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-gold: 0 4px 18px rgba(212, 175, 55, 0.25);
+      --font-heading: 'Marcellus', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 12px 110px 12px;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      padding: 20px 12px 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .brand-crest {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand-logo-frame {
+      width: 116px;
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      background: #072920;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 175, 55, 0.25);
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .header-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(13, 59, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-chip:hover, .contact-chip:active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: #124c3c;
+      transform: translateY(-1px);
+    }
+
+    .contact-chip svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ================= STICKY TOP BAR ================= */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 41, 32, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      padding: 10px 0 6px;
+      margin: 0 -12px 14px;
+    }
+
+    .sticky-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* Search & View Switcher Row */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      background: #0d3b2e;
+      border: 1px solid var(--card-border);
+      border-radius: 21px;
+      padding: 0 38px 0 40px;
+      font-size: 13px;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+      background: #0f4435;
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      fill: var(--gold);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: var(--text-sub);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    /* View Switcher */
+    .view-toggle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 21px;
+      background: #0d3b2e;
+      border: 1px solid var(--card-border);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .view-toggle-btn:active {
+      background: #11493a;
+      border-color: var(--gold);
+    }
+
+    .view-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
+    }
+
+    /* Horizontal Category Tabs */
+    .tabs-wrapper {
+      position: relative;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 3px 2px 7px 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--card-border);
+      background: #0a3328;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover {
+      background: #0f4435;
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-gradient);
+      color: #072920;
+      font-weight: 700;
+      border-color: var(--gold-light);
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    .tab-count {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(7, 41, 32, 0.25);
+      color: #072920;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      color: var(--gold-light);
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(212, 175, 55, 0.4), transparent);
+    }
+
+    .search-results-info {
+      padding: 7px 12px;
+      background: rgba(13, 59, 46, 0.6);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* ================= DISH CARDS (GRID VIEW) ================= */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 580px) {
+      .dishes-grid {
+        gap: 14px;
+      }
+    }
+
+    .dish-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dish-card:hover {
+      border-color: var(--card-border-glow);
+    }
+
+    .dish-card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #092f24;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dish-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .dish-card:hover .dish-card-img {
+      transform: scale(1.05);
+    }
+
+    .dish-badge-note {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(7, 41, 32, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .dish-card-content {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-card-title {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 500;
+      margin-bottom: 4px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 35px;
+    }
+
+    .dish-card-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .dish-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      gap: 6px;
+    }
+
+    .dish-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .dish-price small {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-left: 1px;
+    }
+
+    /* Cart Action Button / Stepper */
+    .card-action-wrap {
+      flex-shrink: 0;
+    }
+
+    .add-to-cart-btn {
+      background: #11493a;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 16px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .add-to-cart-btn:hover, .add-to-cart-btn:active {
+      background: var(--gold-gradient);
+      color: #072920;
+      border-color: var(--gold-light);
+    }
+
+    .card-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #092e24;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      width: 25px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .stepper-btn:active {
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .stepper-count {
+      min-width: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ================= LIST VIEW (OPTIONAL) ================= */
+    .dishes-grid.list-view {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .dishes-grid.list-view .dish-card {
+      flex-direction: row;
+      align-items: stretch;
+      min-height: 105px;
+    }
+
+    .dishes-grid.list-view .dish-card-img-wrap {
+      width: 105px;
+      height: 105px;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+    }
+
+    .dishes-grid.list-view .dish-card-content {
+      padding: 10px 12px;
+    }
+
+    .dishes-grid.list-view .dish-card-title {
+      min-height: auto;
+      font-size: 15px;
+    }
+
+    /* ================= STICKY BOTTOM CART BAR ================= */
+    .cart-bar-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      z-index: 150;
+      pointer-events: none;
+      padding: 0 12px;
+    }
+
+    .cart-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(135deg, #0d3b2e 0%, #134e3e 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 9px 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.25);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      animation: floatUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      cursor: pointer;
+    }
+
+    .cart-bar.active {
+      display: flex;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-badge-icon {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      background: var(--gold-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #072920;
+    }
+
+    .cart-badge-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: #072920;
+    }
+
+    .cart-items-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #0d3b2e;
+    }
+
+    .cart-bar-total-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-bar-total-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cart-bar-total-sum {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .cart-bar-btn {
+      background: var(--gold-gradient);
+      color: #072920;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ================= MODALS OVERLAYS ================= */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Detail Modal Card */
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--card-border-glow);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+      position: relative;
+      transform: scale(0.94);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      background: rgba(7, 41, 32, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      font-size: 16px;
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #06231b;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+    }
+
+    .modal-cat-badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 3px 9px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .modal-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .modal-desc-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .modal-desc-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      background: rgba(13, 59, 46, 0.5);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--gold);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .modal-stepper {
+      display: flex;
+      align-items: center;
+      background: #092e24;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      height: 42px;
+      padding: 0 3px;
+    }
+
+    .modal-stepper button {
+      width: 34px;
+      height: 34px;
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .modal-add-btn {
+      flex: 1;
+      height: 42px;
+      background: var(--gold-gradient);
+      color: #072920;
+      border: none;
+      border-radius: 21px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* ================= CART DRAWER SHEET ================= */
+    .cart-drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 220;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cart-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      background: #0a3328;
+      border: 1.5px solid var(--card-border-glow);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.7);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .cart-drawer-backdrop.open .cart-drawer {
+      transform: translateY(0);
+    }
+
+    .cart-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-clear-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .cart-items-list {
+      padding: 12px 18px;
+      overflow-y: auto;
+      max-height: 46vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-empty-state {
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .cart-empty-state svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--text-muted);
+      margin-bottom: 10px;
+      opacity: 0.5;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0d3b2e;
+      padding: 9px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .cart-item-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #072920;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-price {
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cart-footer {
+      padding: 14px 18px 22px;
+      background: #072920;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .table-input-wrap {
+      margin-bottom: 10px;
+    }
+
+    .table-input {
+      width: 100%;
+      height: 38px;
+      background: #0d3b2e;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: #fff;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .table-input:focus {
+      border-color: var(--gold);
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cart-summary-label {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .cart-summary-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-family: var(--font-heading);
+    }
+
+    .show-waiter-btn {
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      color: #072920;
+      border: 2px solid var(--gold);
+      border-radius: 23px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.2s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .show-waiter-btn:active {
+      transform: scale(0.98);
+      background: #f0fdf4;
+    }
+
+    /* ================= WAITER RECEIPT (HIGH-CONTRAST SCREEN) ================= */
+    .receipt-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #111111;
+      z-index: 300;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      padding: 20px 14px 40px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .receipt-overlay.open {
+      display: flex;
+    }
+
+    .receipt-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px dashed #222222;
+      padding: 18px 14px;
+      border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .receipt-brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .receipt-badge {
+      display: inline-block;
+      background: #111111;
+      color: #ffffff;
+      padding: 4px 10px;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      border-radius: 2px;
+    }
+
+    .receipt-meta {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.35;
+    }
+
+    .receipt-divider {
+      border: none;
+      border-top: 1.5px dashed #444444;
+      margin: 10px 0;
+    }
+
+    .receipt-table-num {
+      background: #f3f4f6;
+      border: 1px solid #cccccc;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .receipt-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .receipt-item-row {
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+    }
+
+    .receipt-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .receipt-item-math {
+      font-size: 12px;
+      color: #555555;
+      padding-left: 14px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1px;
+    }
+
+    .receipt-double-divider {
+      border: none;
+      border-top: 2.5px solid #111111;
+      margin: 12px 0 8px;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .receipt-total-amount {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .receipt-note {
+      text-align: center;
+      font-size: 11px;
+      color: #555555;
+      margin-top: 12px;
+      padding: 6px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .receipt-back-btn {
+      width: 100%;
+      height: 46px;
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+    }
+
+    /* Footer Info */
+    .site-footer {
+      text-align: center;
+      padding: 26px 12px 20px;
+      color: var(--text-muted);
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      margin-top: 26px;
+    }
+
+    .site-footer p {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="brand-crest">
+      <div class="brand-logo-frame">
+        <img src="img/logo_gold.webp" alt="Логотип Чайный дворик Мариам" width="95" height="70" loading="eager" onerror="this.src='img/logo.webp'">
+      </div>
+      <h1 class="brand-title">Чайный дворик Мариам</h1>
+      <p class="brand-subtitle">Чайхана восточной кухни</p>
+    </div>
+
+    <div class="header-contacts">
+      <a class="contact-chip" href="https://maps.google.com/?q=Достук+1-я+линия+74" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>с. Достук, 1-я линия, 74</span>
+      </a>
+      <a class="contact-chip" href="https://wa.me/996222500050" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.164 8.164 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.13.17 1.76 2.69 4.27 3.77.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+        <span>+996 222 50 00 50</span>
+      </a>
+      <a class="contact-chip" href="https://instagram.com/mariam_chaihana" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>@mariam_chaihana</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOP BAR ================= -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <!-- Search & Layout Row -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon-left" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Поиск блюда или состава..." autocomplete="off">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Очистить поиск">✕</button>
+        </div>
+        <button type="button" id="viewToggleBtn" class="view-toggle-btn" title="Переключить вид (сетка / список)">
+          <svg id="viewIconGrid" viewBox="0 0 24 24"><path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/></svg>
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="tabs-wrapper">
+        <nav class="tabs-nav" id="categoryTabs">
+          <button type="button" class="tab-btn active" data-cat="all">Все <span class="tab-count" id="count-all">0</span></button>
+          <button type="button" class="tab-btn" data-cat="salads">Салаты <span class="tab-count" id="count-salads">0</span></button>
+          <button type="button" class="tab-btn" data-cat="soups">Первые блюда <span class="tab-count" id="count-soups">0</span></button>
+          <button type="button" class="tab-btn" data-cat="mains">Вторые блюда <span class="tab-count" id="count-mains">0</span></button>
+          <button type="button" class="tab-btn" data-cat="shashlyk">Шашлыки <span class="tab-count" id="count-shashlyk">0</span></button>
+          <button type="button" class="tab-btn" data-cat="company">На компанию <span class="tab-count" id="count-company">0</span></button>
+          <button type="button" class="tab-btn" data-cat="bakery_fish_pizza">Пицца/рыба/выпечка <span class="tab-count" id="count-bakery_fish_pizza">0</span></button>
+          <button type="button" class="tab-btn" data-cat="drinks">Напитки <span class="tab-count" id="count-drinks">0</span></button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container">
+    <div id="searchResultsInfo" class="search-results-info"></div>
+    <div id="menuContainer"></div>
+
+    <footer class="site-footer">
+      <p>«Чайный дворик Мариам» • с. Достук, 1-я линия, 74</p>
+      <p>WhatsApp: +996 222 50 00 50 • Instagram: @mariam_chaihana</p>
+      <p style="margin-top: 10px; font-size: 11px; color: var(--gold-dark);">Традиции восточного гостеприимства и отменный вкус</p>
+    </footer>
+  </main>
+
+  <!-- ================= BOTTOM CART BAR ================= -->
+  <div class="cart-bar-wrap">
+    <div id="bottomCartBar" class="cart-bar" role="button">
+      <div class="cart-bar-left">
+        <div class="cart-badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span id="cartCountBadge" class="cart-items-count">0</span>
+        </div>
+        <div class="cart-bar-total-wrap">
+          <span class="cart-bar-total-label">Ваш заказ:</span>
+          <span id="cartTotalSum" class="cart-bar-total-sum">0 сом</span>
+        </div>
+      </div>
+      <button type="button" class="cart-bar-btn">
+        <span>Корзина</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= DISH DETAIL MODAL ================= -->
+  <div id="dishModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="dishModalClose">✕</button>
+      <div class="modal-img-wrap">
+        <img id="modalDishImg" src="" alt="Фото блюда">
+      </div>
+      <div class="modal-body">
+        <span id="modalDishCat" class="modal-cat-badge">Категория</span>
+        <h2 id="modalDishTitle" class="modal-title">Название блюда</h2>
+        <div id="modalDishPrice" class="modal-price">0 сом</div>
+        <div class="modal-desc-heading">Состав и описание:</div>
+        <p id="modalDishDesc" class="modal-desc-text">Описание блюда...</p>
+
+        <div class="modal-actions">
+          <div class="modal-stepper">
+            <button type="button" id="modalMinusBtn">−</button>
+            <span id="modalQtyVal">1</span>
+            <button type="button" id="modalPlusBtn">+</button>
+          </div>
+          <button type="button" id="modalAddToCartBtn" class="modal-add-btn">
+            <span>Добавить в заказ</span>
+            <span id="modalAddPriceText">(0 сом)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER SHEET ================= -->
+  <div id="cartDrawer" class="cart-drawer-backdrop">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-header-title">
+          <span>Ваш заказ</span>
+          <span id="cartHeaderBadge" class="tab-count" style="background:var(--gold); color:#072920; font-weight:700;">0</span>
+        </h3>
+        <button type="button" id="cartClearBtn" class="cart-clear-btn">Очистить всё</button>
+        <button type="button" class="modal-close-btn" style="position:static;" id="cartDrawerClose">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="cart-items-list">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="table-input-wrap">
+          <input type="text" id="tableNumberInput" class="table-input" placeholder="Номер стола или кабинки (необязательно)...">
+        </div>
+        <div class="cart-summary-line">
+          <span class="cart-summary-label">Итого к оплате:</span>
+          <span id="cartDrawerTotal" class="cart-summary-value">0 сом</span>
+        </div>
+        <button type="button" id="showWaiterBtn" class="show-waiter-btn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#072920"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          <span>Показать заказ официанту</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WAITER RECEIPT (HIGH-CONTRAST SCREEN) ================= -->
+  <div id="receiptScreen" class="receipt-overlay">
+    <div class="receipt-container">
+      <div class="receipt-header">
+        <div class="receipt-badge">ПРЕЧЕК ДЛЯ ОФИЦИАНТА</div>
+        <h2 class="receipt-brand-title">ЧАЙХАНА «МАРЬЯМ»</h2>
+        <div class="receipt-meta">
+          с. Достук, 1-я линия, 74<br>
+          WhatsApp: +996 222 50 00 50<br>
+          <span id="receiptTimestamp">--.--.----, --:--</span>
+        </div>
+      </div>
+
+      <div class="receipt-table-num" id="receiptTableDisplay">
+        СТОЛ / КАБИНКА: ОБЩИЙ ЗАЛ
+      </div>
+
+      <hr class="receipt-divider">
+
+      <div class="receipt-items-list" id="receiptItems">
+        <!-- Items inserted dynamically -->
+      </div>
+
+      <hr class="receipt-double-divider">
+
+      <div class="receipt-total-row">
+        <span>ИТОГО К ОПЛАТЕ:</span>
+        <span class="receipt-total-amount" id="receiptTotalAmount">0 СОМ</span>
+      </div>
+
+      <div class="receipt-note">
+        Пожалуйста, покажите данный экран официанту для записи заказа.
+      </div>
+
+      <button type="button" id="receiptBackBtn" class="receipt-back-btn">
+        ← Вернуться в меню
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Menu Data
+    const MENU_DATA = [{"id": "baklazhan_mix", "name": "Баклажан микс", "category": "salads", "categoryName": "Салаты", "price": 350, "priceNote": "", "desc": "Обжаренные баклажаны, сочная говядина, сладкий перец, свежие помидоры, кунжут, ароматная зелень и фирменный соус.", "image": "img/baklazhan_mix.webp"}, {"id": "grecheskiy", "name": "Греческий салат", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Спелые помидоры, хрустящие огурцы, сладкий болгарский перец, нежный сыр фета, отборные маслины, красный лук и оливковое масло extra virgin.", "image": "img/grecheskiy.webp"}, {"id": "sultanat", "name": "Салат «Султанат»", "category": "salads", "categoryName": "Салаты", "price": 350, "priceNote": "", "desc": "Шампиньоны, отварная говядина, свежие огурцы, хрустящий картофель фри, оливковый соус, зеленый лук и майонез.", "image": "img/sultanat.webp"}, {"id": "tropika_ananas", "name": "Тропика с ананасом", "category": "salads", "categoryName": "Салаты", "price": 320, "priceNote": "", "desc": "Нежное куриное филе, сладкий ананас, обжаренные грибы, тертый сыр и отборные яйца.", "image": "img/tropika_ananas.webp"}, {"id": "cezar_kuritsa", "name": "Цезарь с курицей", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Хрустящий салат айсберг, сочные томаты черри, обжаренная курочка, сыр, чесночные сухарики и фирменный соус цезарь.", "image": "img/cezar_kuritsa.webp"}, {"id": "svezhiy_salat", "name": "Свежий салат", "category": "salads", "categoryName": "Салаты", "price": 200, "priceNote": "", "desc": "Спелые сочные томаты, свежие хрустящие огурцы, белый лук, красный лук и зелень.", "image": "img/svezhiy_salat.webp"}, {"id": "khrust_kuritsa", "name": "Хрустящая курица", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Обжаренное хрустящее куриное филе, белый лук, сладкий перец, свежая зелень и бальзамический крем.", "image": "img/khrust_kuritsa.webp"}, {"id": "ostrye_ogurtsy", "name": "Острые огурцы", "category": "salads", "categoryName": "Салаты", "price": 350, "priceNote": "", "desc": "Нежная говядина, битые хрустящие огурцы, фирменный пикантный соус и качественное оливковое масло.", "image": "img/ostrye_ogurtsy.webp"}, {"id": "khrust_baklazhan", "name": "Хрустящий баклажан", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Золотистые хрустящие баклажаны, спелые помидоры черри, нежный творожный сыр, свежая зелень и кисло-сладкий соус.", "image": "img/khrust_baklazhan.webp"}, {"id": "malibu", "name": "Салат «Малибу»", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Куриное филе, спелые томаты, свежие огурцы, тертый сыр, хрустящие сухарики и майонез.", "image": "img/malibu.webp"}, {"id": "cezar_classic", "name": "Цезарь фирменный", "category": "salads", "categoryName": "Салаты", "price": 300, "priceNote": "", "desc": "Листья салата айсберг, томаты черри, сочное куриное филе, перепелиные яйца, сыр пармезан, сухарики и соус цезарь.", "image": "img/cezar_classic.webp"}, {"id": "pekinskiy", "name": "Салат «Пекинский»", "category": "salads", "categoryName": "Салаты", "price": 320, "priceNote": "", "desc": "Сочная телятина, томаты, огурцы, острый чили перец, чеснок, оливковое масло и фирменный соус.", "image": "img/pekinskiy.webp"}, {"id": "kazy_salat", "name": "Казы салат", "category": "salads", "categoryName": "Салаты", "price": 400, "priceNote": "", "desc": "Традиционное деликатесное казы, обжаренные кабачки, микс свежих салатов, кедровые и грецкие орехи, помидоры черри, сливочный сыр креметта и заправка.", "image": "img/kazy_salat.webp"}, {"id": "vitaminniy", "name": "Витаминный салат", "category": "salads", "categoryName": "Салаты", "price": 320, "priceNote": "", "desc": "Соцветия брокколи, цветная капуста, нежная говядина, томаты черри, листья салата и фирменный соус.", "image": "img/vitaminniy.webp"}, {"id": "kapreze", "name": "Капрезе", "category": "salads", "categoryName": "Салаты", "price": 350, "priceNote": "", "desc": "Спелые сочные томаты, нежный сыр моцарелла, ароматные кедровые орешки, базилик и оливковый соус.", "image": "img/kapreze.webp"}, {"id": "shakarap", "name": "Шакарап", "category": "salads", "categoryName": "Салаты", "price": 150, "priceNote": "", "desc": "Тонко нарезанные спелые томаты, сладкий белый и красный лук, свежая зелень. Идеально к плову и мясу.", "image": "img/shakarap.webp"}, {"id": "solenoe_assorti", "name": "Соленое ассорти", "category": "salads", "categoryName": "Салаты", "price": 200, "priceNote": "", "desc": "Хрустящие соленые огурцы, острая капуста чим-чим, маринованные томаты черри, пряная морковь и зелень.", "image": "img/solenoe_assorti.webp"}, {"id": "bindzhon", "name": "Бинджон", "category": "salads", "categoryName": "Салаты", "price": 350, "priceNote": "", "desc": "Отварная говядина, обжаренные баклажаны, шпинат, томаты черри, огурцы, болгарский перец и фирменный пряный соус.", "image": "img/bindzhon.webp"}, {"id": "mastava", "name": "Мастава", "category": "soups", "categoryName": "Первые блюда", "price": 250, "priceNote": "", "desc": "Традиционный наваристый густой суп с отборным рисом, сочной говядиной, картофелем, морковью, томатами и свежей ароматной зеленью.", "image": "img/mastava.webp"}, {"id": "shorpo_govyadina", "name": "Шорпо из говядины", "category": "soups", "categoryName": "Первые блюда", "price": 250, "priceNote": "", "desc": "Наваристый прозрачный бульон с крупным куском нежной говядины, картофелем, сладкой морковью и свежей зеленью.", "image": "img/shorpo_govyadina.webp"}, {"id": "shorpo_baranina", "name": "Шорпо из баранины", "category": "soups", "categoryName": "Первые блюда", "price": 250, "priceNote": "", "desc": "Классический восточный бульон из молодой баранины на косточке с овощами, перцем и душистыми пряностями.", "image": "img/shorpo_baranina.webp"}, {"id": "lagman_zhidkiy", "name": "Лагман жидкий", "category": "soups", "categoryName": "Первые блюда", "price": 270, "priceNote": "", "desc": "Тянутая вручную домашняя лапша в густом наваристом бульоне с сочной говядиной, сладким перцем, томатами и восточными пряностями.", "image": "img/lagman_zhidkiy.webp"}, {"id": "chuchvara", "name": "Чучвара с бульоном", "category": "soups", "categoryName": "Первые блюда", "price": 270, "priceNote": "", "desc": "Миниатюрные домашние пельмешки ручной лепки с сочным мясным фаршем в прозрачном бульоне со сметаной и укропом.", "image": "img/chuchvara.webp"}, {"id": "frikadelki", "name": "Суп с фрикадельками", "category": "soups", "categoryName": "Первые блюда", "price": 250, "priceNote": "", "desc": "Нежные мясные фрикадельки, картофель и морковь в легком золотистом бульоне со свежей зеленью.", "image": "img/frikadelki.webp"}, {"id": "myaso_na_zharovne", "name": "Мясо на жаровне", "category": "mains", "categoryName": "Вторые блюда", "price": 400, "priceNote": "", "desc": "Сочные ломтики отборного мяса, обжаренные с болгарским перцем, луком, чесноком и кунжутом. Подаются на шипящей чугунной жаровне.", "image": "img/myaso_na_zharovne.webp"}, {"id": "kuurdak_baranina", "name": "Куурдак из баранины", "category": "mains", "categoryName": "Вторые блюда", "price": 600, "priceNote": "", "desc": "Нежные кусочки молодой баранины, обжаренные на сильном огне с румяным картофелем, луком и восточными приправами.", "image": "img/kuurdak_baranina.webp"}, {"id": "kuurdak_govyadina", "name": "Куурдак из говядины", "category": "mains", "categoryName": "Вторые блюда", "price": 550, "priceNote": "", "desc": "Сочная говядина, томленная с золотистым картофелем, луком и душистой зирой.", "image": "img/kuurdak_govyadina.webp"}, {"id": "kuurdak_vostochniy", "name": "Куурдак восточный", "category": "mains", "categoryName": "Вторые блюда", "price": 400, "priceNote": "", "desc": "Аппетитные кубики мяса и картофеля, обжаренные до золотистой корочки с луком и свежей зеленью.", "image": "img/kuurdak_vostochniy.webp"}, {"id": "manty", "name": "Манты традиционные", "category": "mains", "categoryName": "Вторые блюда", "price": 300, "priceNote": "", "desc": "Тонкое паровое тесто с сочной начинкой из рубленого мяса и репчатого лука. Подаются со сметанным соусом.", "image": "img/manty.webp"}, {"id": "somyan_zhusay", "name": "Сомян с жусаем", "category": "mains", "categoryName": "Вторые блюда", "price": 320, "priceNote": "", "desc": "Тянутая домашняя лапша, обжаренная на воке с говядиной, душистым свежим жусаем и сладким перцем.", "image": "img/somyan_zhusay.webp"}, {"id": "fri_myaso", "name": "Картофель фри с мясом", "category": "mains", "categoryName": "Вторые блюда", "price": 350, "priceNote": "", "desc": "Хрустящий золотистый картофель фри с обжаренными ломтиками мяса, болгарским перцем и луком.", "image": "img/fri_myaso.webp"}, {"id": "sakura", "name": "Блюдо «Сакура»", "category": "mains", "categoryName": "Вторые блюда", "price": 400, "priceNote": "", "desc": "Нежные кусочки мяса в густом грибном соусе с репчатым луком. Подается с рассыпчатым белым рисом.", "image": "img/sakura.webp"}, {"id": "kuritsa_griby", "name": "Курица с грибами в сливочном соусе", "category": "mains", "categoryName": "Вторые блюда", "price": 320, "priceNote": "", "desc": "Филе курицы и шампиньоны, тушенные в нежнейшем сливочно-чесночном соусе со свежей зеленью петрушки.", "image": "img/kuritsa_griby.webp"}, {"id": "lagman_zhareniy", "name": "Жареный лагман", "category": "mains", "categoryName": "Вторые блюда", "price": 320, "priceNote": "", "desc": "Домашняя лапша, обжаренная в воке на сильном огне с мясом, сельдереем, сладким перцем и чесноком.", "image": "img/lagman_zhareniy.webp"}, {"id": "gyuro_lagman", "name": "Гюро лагман", "category": "mains", "categoryName": "Вторые блюда", "price": 300, "priceNote": "", "desc": "Отварная фирменная лапша с ароматной овощно-мясной подливой сай, свежими овощами и чесноком.", "image": "img/gyuro_lagman.webp"}, {"id": "ganfan", "name": "Ганфан", "category": "mains", "categoryName": "Вторые блюда", "price": 300, "priceNote": "", "desc": "Рассыпчатый белоснежный рис под густой подливой из обжаренной говядины, сладкого перца, томатов и зелени.", "image": "img/ganfan.webp"}, {"id": "chuchvara_zharenaya", "name": "Жареные чучвара", "category": "mains", "categoryName": "Вторые блюда", "price": 300, "priceNote": "", "desc": "Золотистые хрустящие жареные пельмешки с сочной начинкой, подаются со сметанным соусом.", "image": "img/chuchvara_zharenaya.webp"}, {"id": "plov_portion", "name": "Плов (порция)", "category": "mains", "categoryName": "Вторые блюда", "price": 300, "priceNote": "", "desc": "Праздничный плов с нежным мясом, сладкой морковью, зернами зиры, барбарисом и перепелиным яйцом.", "image": "img/plov_portion.webp"}, {"id": "shashlyk_govyadina", "name": "Шашлык из говядины (мякоть)", "category": "shashlyk", "categoryName": "Шашлыки", "price": 300, "priceNote": "", "desc": "Отборная сочная мякоть говядины, выдержанная в фирменном маринаде и приготовленная на мангале с дымком.", "image": "img/shashlyk_govyadina.webp"}, {"id": "kebab", "name": "Кебаб", "category": "shashlyk", "categoryName": "Шашлыки", "price": 230, "priceNote": "", "desc": "Классический люля-кебаб из нежного рубленого мяса с луком и восточными приправами на шампуре.", "image": "img/shashlyk_kebab.webp"}, {"id": "kebab_ostriy", "name": "Острый кебаб", "category": "shashlyk", "categoryName": "Шашлыки", "price": 250, "priceNote": "", "desc": "Пикантный люля-кебаб с добавлением острого красного перца, чеснока и кавказских трав.", "image": "img/shashlyk_kebab_ostriy.webp"}, {"id": "shashlyk_baranina_myakot", "name": "Баранина мякоть", "category": "shashlyk", "categoryName": "Шашлыки", "price": 320, "priceNote": "", "desc": "Нежнейшие кусочки мякоти молодой баранины, обжаренные на углях до аппетитной румяной корочки.", "image": "img/shashlyk_baranina_myakot.webp"}, {"id": "shashlyk_baranina_rebryshki", "name": "Баранина рёбрышки", "category": "shashlyk", "categoryName": "Шашлыки", "price": 480, "priceNote": "", "desc": "Сочные бараньи ребрышки, запеченные на березовых углях с золотистой корочкой и ароматом зиры.", "image": "img/shashlyk_baranina_rebryshki.webp"}, {"id": "shashlyk_krylyshki", "name": "Куриные крылышки", "category": "shashlyk", "categoryName": "Шашлыки", "price": 200, "priceNote": "", "desc": "Ароматные куриные крылышки в пикантном маринаде, запеченные на мангале до хрустящей корочки.", "image": "img/shashlyk_krylyshki.webp"}, {"id": "shashlyk_utiny", "name": "Утиный шашлык", "category": "shashlyk", "categoryName": "Шашлыки", "price": 200, "priceNote": "", "desc": "Нежное утиное филе, приготовленное на шампуре с пряными травами.", "image": "img/shashlyk_utiny.webp"}, {"id": "shashlyk_gribnoy", "name": "Грибной шашлык", "category": "shashlyk", "categoryName": "Шашлыки", "price": 150, "priceNote": "", "desc": "Крупные сочные шампиньоны, выдержанные в масле со специями и обжаренные на шампуре.", "image": "img/shashlyk_gribnoy.webp"}, {"id": "shashlyk_ovoschnoy", "name": "Овощной шашлык", "category": "shashlyk", "categoryName": "Шашлыки", "price": 150, "priceNote": "", "desc": "Сладкий перец, спелые томаты и баклажаны, приготовленные на мангале с ароматом костра.", "image": "img/shashlyk_ovoschnoy.webp"}, {"id": "shashlyk_pechen", "name": "Шашлык из печени", "category": "shashlyk", "categoryName": "Шашлыки", "price": 180, "priceNote": "", "desc": "Нежная говяжья печень на шампуре, сдобренная восточной зирой и щепоткой кориандра.", "image": "img/shashlyk_pechen.webp"}, {"id": "shashlyk_assorti_small", "name": "Шашлычное ассорти (маленький)", "category": "shashlyk", "categoryName": "Шашлыки", "price": 3000, "priceNote": "(4–6 человек)", "desc": "Щедрое блюдо на 4–6 персон: кебабы, шашлык из мяса, куриные крылышки, шампиньоны, картофель фри, свежие овощи и соусы.", "image": "img/shashlyk_assorti_small.webp"}, {"id": "shashlyk_assorti_big", "name": "Шашлычное ассорти (большой)", "category": "shashlyk", "categoryName": "Шашлыки", "price": 3500, "priceNote": "(6–8 человек)", "desc": "Царский праздничный сет на 6–8 персон: бараньи ребрышки, кебабы, мякоть говядины и баранины, крылышки, грибы, картофель фри, соусы и маринованный лучок.", "image": "img/shashlyk_assorti_big.webp"}, {"id": "plov_khanskiy", "name": "Ханский плов (1 кг)", "category": "company", "categoryName": "На компанию", "price": 3200, "priceNote": "/ кг", "desc": "Мясо говядины/баранины, элитный рис лазер, перепелиные яйца, конская колбаса казы, жир, оливковое масло, чеснок и острый перчик огонек.", "image": "img/plov_khanskiy.webp"}, {"id": "plov_baranina_kg", "name": "Плов с бараниной (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Молодая баранина, рис лазер, чеснок, бараний жир / оливковое масло, перец, зира, перчик огонек.", "image": "img/plov_baranina_kg.webp"}, {"id": "plov_govyadina_kg", "name": "Плов с говядиной (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Отборное мясо говядины, оливковое масло, рис лазер, чеснок, ароматная зира и перец огонек.", "image": "img/plov_govyadina_kg.webp"}, {"id": "plov_uzgenskiy_kg", "name": "Узгенский плов (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2700, "priceNote": "/ кг", "desc": "Мясо говядины/баранины, знаменитый красно-коричневый узгенский рис, бараний жир/оливковое масло, чеснок, перец огонек, зира.", "image": "img/plov_uzgenskiy_kg.webp"}, {"id": "plov_tashkentskiy_kg", "name": "Ташкентский плов (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Классический ташкентский праздничный плов на 1 кг: сладкая желтая морковь, мясо, нут, изюм, зира и специи.", "image": "img/plov_tashkentskiy_kg.webp"}, {"id": "plov_batken_chon_kara", "name": "Рис Баткен Чон Кара (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2600, "priceNote": "/ кг", "desc": "Плов из знаменитого элитного сорта баткенского риса Чон-Кара с мясом и пряными специями.", "image": "img/plov_batken_chon_kara.webp"}, {"id": "plov_batken_ak_turpak", "name": "Рис Баткен Ак Турпак (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Ароматный плов из отборного баткенского риса сорта Ак-Турпак с сочным мясом и морковью.", "image": "img/plov_batken_ak_turpak.webp"}, {"id": "plov_kenzhe", "name": "Рис Кенже (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Настоящий плов из риса сорта Кенже, приготовленный по классическому восточному рецепту.", "image": "img/plov_kenzhe.webp"}, {"id": "dymdama", "name": "Дымдама (говядина / баранина)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "", "desc": "Томленое в собственном соку нежное мясо с картофелем, сладким перцем, капустой, цельными головками чеснока и свежей зеленью.", "image": "img/dymdama.webp"}, {"id": "kuurdak_baranina_set", "name": "Куурдак из баранины (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Большая порция куурдака на компанию: сочные куски баранины, обжаренные с румяным картофелем, кольцами репчатого лука и зеленью.", "image": "img/kuurdak_baranina_set.webp"}, {"id": "beshbarmak", "name": "Беш бармак (1 кг)", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "/ кг", "desc": "Национальное кыргызское блюдо: тонкое нежное ручное тесто, обильная порция отборного отварного мяса, пряный луковый соус чик и наваристый сорпо.", "image": "img/beshbarmak.webp"}, {"id": "kazan_kebab", "name": "Казан кебаб", "category": "company", "categoryName": "На компанию", "price": 2500, "priceNote": "", "desc": "Томленые в казане сочные куски мяса, золотистый обжаренный картофель, кольца маринованного лука, томаты и свежая зелень.", "image": "img/kazan_kebab.webp"}, {"id": "fish_mangal", "name": "Рыба жареная / на мангале", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 1200, "priceNote": "/ кг", "desc": "Целая сочная рыба на гриле с пряными травами, дольками лимона, маринованным луком и соусом.", "image": "img/fish_mangal.webp"}, {"id": "chicken_drumsticks", "name": "Куриная голень", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 70, "priceNote": "/ шт.", "desc": "Аппетитная запеченная куриная голень в золотисто-румяной глазури с кунжутом.", "image": "img/chicken_drumsticks.webp"}, {"id": "boorsok", "name": "Боорсок (1 кг)", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 350, "priceNote": "/ кг", "desc": "Традиционные золотистые воздушные боорсоки, обжаренные во фритюре до хрустящей корочки.", "image": "img/boorsok.webp"}, {"id": "samsa", "name": "Самса слоёная", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 100, "priceNote": "/ шт.", "desc": "Хрустящее слоеное тесто с сочной начинкой из рубленого мяса и лука, посыпанная сезамом.", "image": "img/samsa.webp"}, {"id": "kattama", "name": "Каттама", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 200, "priceNote": "", "desc": "Традиционная слоеная лепешка, обжаренная на сковороде со сливочным маслом до румяного хруста.", "image": "img/kattama.webp"}, {"id": "khachapuri", "name": "Хачапури по-аджарски", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 450, "priceNote": "", "desc": "Пышная румяная лодочка из теста с начинкой из расплавленного сыра сулугуни, кусочка сливочного масла и яичного желтка.", "image": "img/khachapuri.webp"}, {"id": "lepeshka", "name": "Лепёшка тандырная", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 45, "priceNote": "/ шт.", "desc": "Свежевыпеченная горячая тандырная лепешка с национальным узором и ароматным черным тмином (седаной).", "image": "img/lepeshka.webp"}, {"id": "pizza_pepperoni", "name": "Пицца пепперони", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 500, "priceNote": "", "desc": "Пикантные ломтики пепперони, тягучий сыр моцарелла, фирменный томатный соус и орегано.", "image": "img/pizza_pepperoni.webp"}, {"id": "pizza_chicken", "name": "Куриная пицца", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 500, "priceNote": "", "desc": "Нежное куриное филе, свежие шампиньоны, спелые томаты, сыр моцарелла и итальянские травы.", "image": "img/pizza_chicken.webp"}, {"id": "pizza_margarita", "name": "Пицца Маргарита", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 450, "priceNote": "", "desc": "Классическая пицца с ароматным томатным соусом, обилием сыра моцарелла, свежими томатами и базиликом.", "image": "img/pizza_margarita.webp"}, {"id": "pizza_assorti", "name": "Пицца Ассорти", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 600, "priceNote": "", "desc": "Ветчина, копченые колбаски, куриное филе, грибы, сладкий перец, маслины и сыр моцарелла.", "image": "img/pizza_assorti.webp"}, {"id": "kfc_wings", "name": "Курочка KFC (6 шт.)", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 250, "priceNote": "(6 шт.)", "desc": "Хрустящие куриные кусочки в пряной золотистой панировке, подаются с томатным кетчупом.", "image": "img/kfc_wings.webp"}, {"id": "french_fries", "name": "Картофель фри", "category": "bakery_fish_pizza", "categoryName": "Пицца/рыба/выпечка", "price": 180, "priceNote": "", "desc": "Хрустящий золотистый картофель фри с морской солью и кетчупом.", "image": "img/french_fries.webp"}, {"id": "tea_mahabat", "name": "Фирменный «Махабат чай»", "category": "drinks", "categoryName": "Напитки", "price": 200, "priceNote": "", "desc": "Черный чай, спелый апельсин, свежая малина, душистая мята и кристаллический нават в прозрачном чайнике.", "image": "img/tea_mahabat.webp"}, {"id": "tea_classic", "name": "Чай чёрный / зелёный", "category": "drinks", "categoryName": "Напитки", "price": 50, "priceNote": "(чайник)", "desc": "Классический свежезаваренный листовой чай в чайнике на выбор.", "image": "img/drink_tea_classic.webp"}, {"id": "kompot_abrikos", "name": "Компот абрикосовый (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 100, "priceNote": "1 л", "desc": "Натуральный домашний освежающий компот из спелых абрикосов.", "image": "img/drink_kompot_abrikos.webp"}, {"id": "juice_orange", "name": "Маньяна джус Апельсин (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 140, "priceNote": "1 л", "desc": "Натуральный апельсиновый сок с ярким цитрусовым вкусом, 1 литр.", "image": "img/drink_juice_orange.webp"}, {"id": "juice_tropic", "name": "Маньяна джус Тропик микс (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 140, "priceNote": "1 л", "desc": "Сочный тропический микс из экзотических фруктов, 1 литр.", "image": "img/drink_juice_tropic.webp"}, {"id": "juice_cherry", "name": "Маньяна джус Вишня (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 140, "priceNote": "1 л", "desc": "Насыщенный натуральный вишневый сок, 1 литр.", "image": "img/drink_juice_cherry.webp"}, {"id": "juice_apple", "name": "Маньяна джус Яблоко (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 140, "priceNote": "1 л", "desc": "Освежающий осветленный яблочный сок, 1 литр.", "image": "img/drink_juice_apple.webp"}, {"id": "lemonade_tarhun", "name": "Лимонад Holiday Тархун (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 120, "priceNote": "1 л", "desc": "Освежающий газированный лимонад с пряным вкусом эстрагона, 1 литр.", "image": "img/drink_lemonade_tarhun.webp"}, {"id": "tea_piala_125", "name": "Чай ПИАЛА (1.25 л)", "category": "drinks", "categoryName": "Напитки", "price": 130, "priceNote": "1.25 л", "desc": "Освежающий холодный чай Пиала в бутылке 1.25 л.", "image": "img/drink_tea_piala.webp"}, {"id": "tea_piala_1", "name": "Чай Пиала (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 120, "priceNote": "1 л", "desc": "Холодный бутилированный чай Пиала 1 литр.", "image": "img/drink_tea_piala.webp"}, {"id": "tea_piala_15", "name": "Чай Пиала (1.5 л)", "category": "drinks", "categoryName": "Напитки", "price": 120, "priceNote": "1.5 л", "desc": "Холодный бутилированный чай Пиала 1.5 литра.", "image": "img/drink_tea_piala.webp"}, {"id": "cola_1l", "name": "Coca-Cola / Fanta / Pepsi (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 120, "priceNote": "1 л", "desc": "Освежающий газированный напиток на выбор, 1 литр.", "image": "img/drink_cola_soda.webp"}, {"id": "cola_15l", "name": "Coca-Cola / Fanta / Pepsi (1.5 л)", "category": "drinks", "categoryName": "Напитки", "price": 150, "priceNote": "1.5 л", "desc": "Газированный напиток на выбор, 1.5 литра.", "image": "img/drink_cola_soda.webp"}, {"id": "cola_2l", "name": "Coca-Cola / Fanta / Pepsi (2 л)", "category": "drinks", "categoryName": "Напитки", "price": 200, "priceNote": "2 л", "desc": "Газированный напиток на выбор в большой бутылке 2 литра.", "image": "img/drink_cola_soda.webp"}, {"id": "water_bonaqua", "name": "Вода Bonaqua с газом / без газа (1 л)", "category": "drinks", "categoryName": "Напитки", "price": 60, "priceNote": "1 л", "desc": "Чистая питьевая вода Bonaqua (газированная или негазированная), 1 литр.", "image": "img/drink_water_bonaqua.webp"}, {"id": "energy_gorilla", "name": "Энергетик Gorilla (0.5 л)", "category": "drinks", "categoryName": "Напитки", "price": 100, "priceNote": "0.5 л", "desc": "Бодрящий энергетический напиток Gorilla.", "image": "img/drink_energy_gorilla.webp"}, {"id": "juice_nektar_2l", "name": "Сок Нектар (2 л)", "category": "drinks", "categoryName": "Напитки", "price": 200, "priceNote": "2 л", "desc": "Фруктовый нектар в семейной упаковке 2 литра.", "image": "img/drink_juice_nektar.webp"}];
+
+    const CATEGORIES = [
+      { id: "all", name: "Все" },
+      { id: "salads", name: "Салаты" },
+      { id: "soups", name: "Первые блюда" },
+      { id: "mains", name: "Вторые блюда" },
+      { id: "shashlyk", name: "Шашлыки" },
+      { id: "company", name: "На компанию" },
+      { id: "bakery_fish_pizza", name: "Пицца/рыба/выпечка" },
+      { id: "drinks", name: "Напитки" }
+    ];
+
+    // State
+    let currentCategory = "all";
+    let searchQuery = "";
+    let isListView = false;
+    let cart = {}; // { dishId: quantity }
+    let modalDish = null;
+    let modalQuantity = 1;
+
+    // Load Cart from localStorage
+    try {
+      const savedCart = localStorage.getItem("mariam_menu_cart");
+      if (savedCart) cart = JSON.parse(savedCart);
+      const savedTable = localStorage.getItem("mariam_table_num");
+      if (savedTable) {
+        setTimeout(() => {
+          const el = document.getElementById("tableNumberInput");
+          if (el) el.value = savedTable;
+        }, 100);
+      }
+      const savedView = localStorage.getItem("mariam_view_mode");
+      if (savedView === "list") isListView = true;
+    } catch(e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem("mariam_menu_cart", JSON.stringify(cart));
+      } catch(e) {}
+    }
+
+    // DOM Elements
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const searchResultsInfo = document.getElementById("searchResultsInfo");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const menuContainer = document.getElementById("menuContainer");
+    const viewToggleBtn = document.getElementById("viewToggleBtn");
+    
+    // Bottom bar
+    const bottomCartBar = document.getElementById("bottomCartBar");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const cartTotalSum = document.getElementById("cartTotalSum");
+    
+    // Detail Modal
+    const dishModal = document.getElementById("dishModal");
+    const dishModalClose = document.getElementById("dishModalClose");
+    const modalDishImg = document.getElementById("modalDishImg");
+    const modalDishCat = document.getElementById("modalDishCat");
+    const modalDishTitle = document.getElementById("modalDishTitle");
+    const modalDishPrice = document.getElementById("modalDishPrice");
+    const modalDishDesc = document.getElementById("modalDishDesc");
+    const modalMinusBtn = document.getElementById("modalMinusBtn");
+    const modalPlusBtn = document.getElementById("modalPlusBtn");
+    const modalQtyVal = document.getElementById("modalQtyVal");
+    const modalAddToCartBtn = document.getElementById("modalAddToCartBtn");
+    const modalAddPriceText = document.getElementById("modalAddPriceText");
+    
+    // Cart Drawer
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartDrawerClose = document.getElementById("cartDrawerClose");
+    const cartHeaderBadge = document.getElementById("cartHeaderBadge");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartClearBtn = document.getElementById("cartClearBtn");
+    const tableNumberInput = document.getElementById("tableNumberInput");
+    const cartDrawerTotal = document.getElementById("cartDrawerTotal");
+    const showWaiterBtn = document.getElementById("showWaiterBtn");
+
+    // Waiter Receipt
+    const receiptScreen = document.getElementById("receiptScreen");
+    const receiptBackBtn = document.getElementById("receiptBackBtn");
+    const receiptTimestamp = document.getElementById("receiptTimestamp");
+    const receiptTableDisplay = document.getElementById("receiptTableDisplay");
+    const receiptItems = document.getElementById("receiptItems");
+    const receiptTotalAmount = document.getElementById("receiptTotalAmount");
+
+    function updateCategoryCounts() {
+      const counts = { all: MENU_DATA.length };
+      CATEGORIES.forEach(c => {
+        if (c.id !== "all") {
+          counts[c.id] = MENU_DATA.filter(d => d.category === c.id).length;
+        }
+      });
+      for (const [catId, count] of Object.entries(counts)) {
+        const el = document.getElementById(`count-${catId}`);
+        if (el) el.textContent = count;
+      }
+    }
+
+    function formatMoney(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    // Render Dishes
+    function renderMenu() {
+      const query = searchQuery.trim().toLowerCase();
+      let filtered = MENU_DATA;
+
+      if (query) {
+        filtered = MENU_DATA.filter(dish => 
+          dish.name.toLowerCase().includes(query) || 
+          dish.desc.toLowerCase().includes(query) ||
+          dish.categoryName.toLowerCase().includes(query)
+        );
+        searchResultsInfo.style.display = "block";
+        searchResultsInfo.textContent = `Найдено блюд: ${filtered.length}`;
+      } else {
+        searchResultsInfo.style.display = "none";
+        if (currentCategory !== "all") {
+          filtered = MENU_DATA.filter(dish => dish.category === currentCategory);
+        }
+      }
+
+      if (filtered.length === 0) {
+        menuContainer.innerHTML = `
+          <div style="text-align: center; padding: 50px 20px; color: var(--text-muted);">
+            <svg style="width: 44px; height: 44px; fill: var(--text-muted); margin-bottom: 10px; opacity: 0.5;" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <p style="font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 4px;">Ничего не найдено</p>
+            <p style="font-size: 12px;">Попробуйте изменить поисковый запрос</p>
+          </div>
+        `;
+        return;
+      }
+
+      const gridClass = isListView ? "dishes-grid list-view" : "dishes-grid";
+      let html = "";
+
+      if (currentCategory === "all" && !query) {
+        CATEGORIES.forEach(cat => {
+          if (cat.id === "all") return;
+          const groupDishes = filtered.filter(d => d.category === cat.id);
+          if (groupDishes.length === 0) return;
+          
+          html += `<h2 class="section-title">${cat.name}</h2>`;
+          html += `<div class="${gridClass}">`;
+          groupDishes.forEach(dish => {
+            html += generateDishCardHtml(dish);
+          });
+          html += `</div>`;
+        });
+      } else {
+        const catObj = CATEGORIES.find(c => c.id === currentCategory);
+        const title = query ? `Результаты поиска` : (catObj ? catObj.name : "Меню");
+        html += `<h2 class="section-title">${title}</h2>`;
+        html += `<div class="${gridClass}">`;
+        filtered.forEach(dish => {
+          html += generateDishCardHtml(dish);
+        });
+        html += `</div>`;
+      }
+
+      menuContainer.innerHTML = html;
+      attachDishEvents();
+    }
+
+    function generateDishCardHtml(dish) {
+      const inCartQty = cart[dish.id] || 0;
+      const noteBadge = dish.priceNote ? `<span class="dish-badge-note">${dish.priceNote}</span>` : "";
+
+      let actionHtml = "";
+      if (inCartQty > 0) {
+        actionHtml = `
+          <div class="card-stepper" onclick="event.stopPropagation();">
+            <button type="button" class="stepper-btn" onclick="updateItemQty('${dish.id}', -1)" aria-label="Уменьшить">−</button>
+            <span class="stepper-count">${inCartQty}</span>
+            <button type="button" class="stepper-btn" onclick="updateItemQty('${dish.id}', 1)" aria-label="Увеличить">+</button>
+          </div>
+        `;
+      } else {
+        actionHtml = `
+          <button type="button" class="add-to-cart-btn" onclick="event.stopPropagation(); updateItemQty('${dish.id}', 1);">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>В корзину</span>
+          </button>
+        `;
+      }
+
+      return `
+        <article class="dish-card" data-dish-id="${dish.id}">
+          <div class="dish-card-img-wrap">
+            <img class="dish-card-img" src="${dish.image}" alt="${dish.name}" loading="lazy" onerror="this.src='img/logo.webp'">
+            ${noteBadge}
+          </div>
+          <div class="dish-card-content">
+            <h3 class="dish-card-title">${dish.name}</h3>
+            <p class="dish-card-desc">${dish.desc}</p>
+            <div class="dish-card-footer">
+              <div class="dish-price">${formatMoney(dish.price)}<small>сом</small></div>
+              <div class="card-action-wrap">${actionHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachDishEvents() {
+      const cards = document.querySelectorAll(".dish-card");
+      cards.forEach(card => {
+        card.addEventListener("click", () => {
+          const dishId = card.getAttribute("data-dish-id");
+          const dish = MENU_DATA.find(d => d.id === dishId);
+          if (dish) openDishModal(dish);
+        });
+      });
+    }
+
+    // Modal Operations
+    function openDishModal(dish) {
+      modalDish = dish;
+      modalQuantity = cart[dish.id] || 1;
+      modalDishImg.src = dish.image;
+      modalDishCat.textContent = dish.categoryName;
+      modalDishTitle.textContent = dish.name;
+      modalDishPrice.innerHTML = `${formatMoney(dish.price)} сом ${dish.priceNote ? '<small style="font-size:13px;color:var(--text-muted)">' + dish.priceNote + '</small>' : ''}`;
+      modalDishDesc.textContent = dish.desc;
+      updateModalQtyDisplay();
+      dishModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDishModal() {
+      dishModal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalDish = null;
+    }
+
+    function updateModalQtyDisplay() {
+      modalQtyVal.textContent = modalQuantity;
+      if (modalDish) {
+        const total = modalDish.price * modalQuantity;
+        modalAddPriceText.textContent = `(${formatMoney(total)} сом)`;
+      }
+    }
+
+    modalMinusBtn.addEventListener("click", () => {
+      if (modalQuantity > 1) {
+        modalQuantity--;
+        updateModalQtyDisplay();
+      }
+    });
+
+    modalPlusBtn.addEventListener("click", () => {
+      modalQuantity++;
+      updateModalQtyDisplay();
+    });
+
+    modalAddToCartBtn.addEventListener("click", () => {
+      if (modalDish) {
+        cart[modalDish.id] = modalQuantity;
+        saveCart();
+        updateCartUI();
+        renderMenu();
+        closeDishModal();
+      }
+    });
+
+    dishModalClose.addEventListener("click", closeDishModal);
+    dishModal.addEventListener("click", (e) => {
+      if (e.target === dishModal) closeDishModal();
+    });
+
+    // Cart Operations
+    function updateItemQty(dishId, delta) {
+      const current = cart[dishId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[dishId];
+      } else {
+        cart[dishId] = next;
+      }
+      saveCart();
+      updateCartUI();
+      renderMenu();
+      if (cartDrawer.classList.contains("open")) {
+        renderCartDrawer();
+      }
+    }
+
+    function getCartStats() {
+      let totalCount = 0;
+      let totalSum = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const dish = MENU_DATA.find(d => d.id === id);
+        if (dish && qty > 0) {
+          totalCount += qty;
+          totalSum += dish.price * qty;
+        }
+      }
+      return { totalCount, totalSum };
+    }
+
+    function updateCartUI() {
+      const { totalCount, totalSum } = getCartStats();
+      if (totalCount > 0) {
+        bottomCartBar.classList.add("active");
+        cartCountBadge.textContent = totalCount;
+        cartTotalSum.textContent = `${formatMoney(totalSum)} сом`;
+      } else {
+        bottomCartBar.classList.remove("active");
+      }
+    }
+
+    // Cart Drawer Operations
+    function openCartDrawer() {
+      renderCartDrawer();
+      cartDrawer.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function renderCartDrawer() {
+      const { totalCount, totalSum } = getCartStats();
+      cartHeaderBadge.textContent = totalCount;
+      cartDrawerTotal.textContent = `${formatMoney(totalSum)} сом`;
+
+      if (totalCount === 0) {
+        cartItemsList.innerHTML = `
+          <div class="cart-empty-state">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <p style="font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px;">Ваша корзина пуста</p>
+            <p style="font-size: 13px;">Выберите любимые блюда из нашего меню</p>
+          </div>
+        `;
+        showWaiterBtn.style.display = "none";
+        cartClearBtn.style.display = "none";
+        return;
+      }
+
+      showWaiterBtn.style.display = "flex";
+      cartClearBtn.style.display = "flex";
+
+      let html = "";
+      for (const [id, qty] of Object.entries(cart)) {
+        const dish = MENU_DATA.find(d => d.id === id);
+        if (!dish || qty <= 0) continue;
+        const subtotal = dish.price * qty;
+
+        html += `
+          <div class="cart-item-row">
+            <img class="cart-item-img" src="${dish.image}" alt="${dish.name}" onerror="this.src='img/logo.webp'">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${dish.name}</div>
+              <div class="cart-item-price">${formatMoney(dish.price)} сом <span style="font-size:11px;color:var(--text-muted)">× ${qty} = ${formatMoney(subtotal)} сом</span></div>
+            </div>
+            <div class="cart-item-controls">
+              <div class="card-stepper">
+                <button type="button" class="stepper-btn" onclick="updateItemQty('${dish.id}', -1)">−</button>
+                <span class="stepper-count">${qty}</span>
+                <button type="button" class="stepper-btn" onclick="updateItemQty('${dish.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      cartItemsList.innerHTML = html;
+    }
+
+    bottomCartBar.addEventListener("click", openCartDrawer);
+    cartDrawerClose.addEventListener("click", closeCartDrawer);
+    cartDrawer.addEventListener("click", (e) => {
+      if (e.target === cartDrawer) closeCartDrawer();
+    });
+
+    cartClearBtn.addEventListener("click", () => {
+      if (confirm("Очистить все блюда из корзины?")) {
+        cart = {};
+        saveCart();
+        updateCartUI();
+        renderMenu();
+        renderCartDrawer();
+      }
+    });
+
+    if (tableNumberInput) {
+      tableNumberInput.addEventListener("input", (e) => {
+        try {
+          localStorage.setItem("mariam_table_num", e.target.value);
+        } catch(err) {}
+      });
+    }
+
+    // Waiter Receipt Screen
+    function openWaiterReceipt() {
+      const { totalCount, totalSum } = getCartStats();
+      if (totalCount === 0) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const timeStr = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      receiptTimestamp.textContent = `${dateStr}, ${timeStr}`;
+
+      const tableVal = (tableNumberInput ? tableNumberInput.value.trim() : "");
+      receiptTableDisplay.textContent = tableVal ? `СТОЛ / КАБИНКА: ${tableVal.toUpperCase()}` : "СТОЛ / КАБИНКА: ОБЩИЙ ЗАЛ";
+
+      let itemsHtml = "";
+      let index = 1;
+      for (const [id, qty] of Object.entries(cart)) {
+        const dish = MENU_DATA.find(d => d.id === id);
+        if (!dish || qty <= 0) continue;
+        const subtotal = dish.price * qty;
+        itemsHtml += `
+          <div class="receipt-item-row">
+            <div class="receipt-item-top">
+              <span>${index}. ${dish.name}</span>
+              <span>${formatMoney(subtotal)} сом</span>
+            </div>
+            <div class="receipt-item-math">
+              <span>${qty} шт × ${formatMoney(dish.price)} сом</span>
+            </div>
+          </div>
+        `;
+        index++;
+      }
+
+      receiptItems.innerHTML = itemsHtml;
+      receiptTotalAmount.textContent = `${formatMoney(totalSum)} СОМ`;
+
+      closeCartDrawer();
+      receiptScreen.classList.add("open");
+      document.body.style.overflow = "hidden";
+      window.scrollTo(0, 0);
+    }
+
+    function closeWaiterReceipt() {
+      receiptScreen.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    showWaiterBtn.addEventListener("click", openWaiterReceipt);
+    receiptBackBtn.addEventListener("click", closeWaiterReceipt);
+
+    // Search events
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        searchClearBtn.classList.add("visible");
+      } else {
+        searchClearBtn.classList.remove("visible");
+      }
+      renderMenu();
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClearBtn.classList.remove("visible");
+      renderMenu();
+      searchInput.focus();
+    });
+
+    // View toggle event
+    viewToggleBtn.addEventListener("click", () => {
+      isListView = !isListView;
+      try {
+        localStorage.setItem("mariam_view_mode", isListView ? "list" : "grid");
+      } catch(e) {}
+      renderMenu();
+    });
+
+    // Category tabs events
+    const tabButtons = categoryTabs.querySelectorAll(".tab-btn");
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.getAttribute("data-cat");
+        
+        if (searchInput.value) {
+          searchInput.value = "";
+          searchQuery = "";
+          searchClearBtn.classList.remove("visible");
+        }
+        
+        renderMenu();
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+    });
+
+    // Initialize Page
+    updateCategoryCounts();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
